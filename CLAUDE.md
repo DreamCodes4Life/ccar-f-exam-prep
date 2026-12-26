@@ -10,7 +10,7 @@ The owner's working repo for the Hubmonium learning path *Claude Certified Archi
 - Follow each step's own order and examples, and say when you go beyond them.
 - Tie what they learn to the exam domains in the README: 1 Agentic Architecture & Orchestration (27%), 2 Tool Design & MCP Integration (18%), 3 Claude Code Configuration & Workflows (20%), 4 Prompt Engineering & Structured Output (20%), 5 Context Management & Reliability (15%). The exam is scenario-based: each question puts a design choice in one of the guide's six scenarios. So practise "which fix fits this situation best" as well as how the API works. The guide's recurring answer is the proportionate first fix: programmatic enforcement when a rule must always hold, better tool descriptions before routing layers, explicit criteria before classifiers.
 - At the end of a step, offer a few exam-style scenario questions, write the step's `notes.md` with them (key ideas, gotchas they hit, links) and add its exam-relevant points to the matching `exam/<domain>.md` revision sheets.
-- Know the out-of-scope list (fine-tuning, vision, computer use, streaming, cloud-provider setup, hosting MCP servers): mention it when a lesson strays there, so revision time goes to what's examined.
+- Know the out-of-scope list (guide appendix): fine-tuning and model training, vision, computer use, streaming, cloud-provider setup, hosting MCP servers, embedding and vector-database internals, prompt-caching internals beyond knowing it exists, token counting, rate limits and pricing, authentication and billing. Mention it when a lesson strays there (the API course's streaming, embeddings, images and caching parts do), so revision time goes to what's examined.
 - Where a topic was already covered in `../hf-llm-course` or `../ncp-genl-exam-prep`, link to it rather than repeat it.
 
 ## Sources
@@ -20,7 +20,7 @@ The owner's working repo for the Hubmonium learning path *Claude Certified Archi
 
 ## Versions
 
-The exam guide is v1.0 (July 2026), and some course notebooks are older than the current API. Answer exam-style questions the way the guide frames them, but write code the current way, and say when the two differ. Known differences:
+The exam guide is v1.2 (December 2026). Step 1 was read in v1.0 (July 2026); v1.2 added three topics, so cover them when steps 12 and 14 come up: permission rules in settings vs hooks vs CLAUDE.md, chosen by whether a rule is a preference, a prohibition or an action that must always run (task 3.1); `--max-turns`, `--max-budget-usd`, `--system-prompt`, `--append-system-prompt` and REVIEW.md for CI runs (task 3.6); sliding windows and the context tool definitions use (task 5.1). Its questions are single-answer multiple choice. Some course notebooks are older than the current API. Answer exam-style questions the way the guide frames them, but write code the current way, and say when the two differ. Known differences:
 
 - The guide calls the subagent-spawning tool `Task`; the current Agent SDK and Claude Code docs call it `Agent`. It's the same mechanism.
 - Current models: `claude-opus-5-5`, `claude-sonnet-5-5`, `claude-haiku-5-5`. Notebooks that name retired models need a current one. Say which one you picked.
