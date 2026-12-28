@@ -24,7 +24,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - Python 3.12 virtual environment, packages in [`../requirements.txt`](../requirements.txt): `anthropic`, `python-dotenv`, `mcp`, `fastembed`, `matplotlib`, `notebook`, `ipykernel`. In VS Code: the Python and Jupyter extensions, then *Select Kernel* → `.venv`.
 - API key: [Claude Console](https://platform.claude.com) → Keys → Create key. The Console now first asks where the code runs; "Somewhere else" gives an API key (on your own machine you can also sign in with the `ant` CLI and skip the key). The key goes in `.env` at the repo root (`ANTHROPIC_API_KEY=...`), which is gitignored; `load_dotenv()` + `Anthropic()` pick it up.
 - Cost of running all eleven notebooks once: about 110 requests on Sonnet 5.5, roughly $1.50.
-- Practice: notebooks 2.1 and 2.2 have exercises (four and three), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
+- Practice: notebooks 2.1, 2.2 and 2.3 have exercises (four, three and three; the 2.3 ones make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
 
 ## Key ideas, lesson by lesson
 
@@ -66,7 +66,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 ## Gotchas hit while running
 
 - Prompt v1 in 2.3 scored 9.75/10: an eval near the ceiling can't measure improvements; it needs harder cases.
-- The 2.3 grader marked down a missing docstring that the prompt itself had forbidden: grading criteria and prompt must agree.
+- The 2.3 grader marked down a missing docstring that the prompt itself had forbidden: grading criteria and prompt must agree. Exercise 2 of that notebook fixes the criteria.
 - With `max_tokens=400`, parallel reviews in 2.11 were cut mid-sentence and nothing noticed: check `stop_reason == "max_tokens"`, and state a length the step can meet.
 - BM25 in 2.7 ranked a common word above an error code until stopwords were removed; zero-score results polluted the fused ranking.
 - Web search (`web_search_20260209`) ran its search through code execution and returned no citation blocks in that run; the notebook prints the returned pages instead.
