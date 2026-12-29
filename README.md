@@ -9,15 +9,15 @@ It runs alongside the [Hugging Face LLM Course](https://github.com/DreamCodes4Li
 | | |
 |---|---|
 | Code | CCAR-F |
-| Format | 60 questions in 120 minutes. The exam guide describes 6 scenarios; each exam uses 4 of them, picked at random |
+| Format | 60 scenario-based multiple-choice questions in 120 minutes, one answer each. The exam guide describes 6 scenarios; each exam uses 4 of them, picked at random |
 | Pass mark | 720 out of 1,000 |
 | Price | $125 |
 | Where | Pearson VUE, online or at a test centre |
 | Who can take it | People at Claude Partner Network organisations, signing in with their work email |
 | Valid for | 12 months; renewing on time is a free online assessment |
-| Out of scope | Fine-tuning, vision, computer use, streaming, cloud-provider setup, hosting MCP servers |
+| Out of scope | Fine-tuning and model training, vision, computer use, streaming, cloud-provider setup, hosting MCP servers, embedding and vector-database internals, prompt-caching and token-counting internals, rate limits and pricing, authentication and billing (the full list is in the guide's appendix) |
 
-Details from the official exam guide (v1.0, July 2026), as noted in November 2026. Check the certification page before booking, as Anthropic updates its exams.
+Details from the official exam guide (v1.2, December 2026), as checked on 26 December 2026. Check the certification page before booking, as Anthropic updates its exams.
 
 ## Exam domains and where the path covers them
 
@@ -40,16 +40,16 @@ About 81.5 hours in 104 lessons of up to 2 hours each, in the path's order. Ever
 | # | Step | Provider | Hours | Lessons | Folder |
 |---:|---|---|---:|---:|---|
 | 1 | [Claude Certified Architect – Foundations: Exam Guide](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification) | Anthropic | 1.5 | 1 | |
-| 2 | [Building with the Claude API](https://anthropic.skilljar.com/claude-with-the-anthropic-api) | Anthropic Academy | 10 | 12 | [02-building-with-the-claude-api](02-building-with-the-claude-api/) |
-| 3 | [AI Fluency: Framework & Foundations](https://anthropic.skilljar.com/ai-fluency-framework-foundations) | Anthropic Academy | 4 | 6 | |
-| 4 | [Claude 101](https://anthropic.skilljar.com/claude-101) | Anthropic Academy | 2.5 | 4 | |
+| 2 | [Building with the Claude API](https://anthropic-partners.skilljar.com/claude-with-the-anthropic-api) | Anthropic Academy | 10 | 12 | [02-building-with-the-claude-api](02-building-with-the-claude-api/) |
+| 3 | [AI Fluency: Framework & Foundations](https://anthropic-partners.skilljar.com/ai-fluency-framework-foundations) | Anthropic Academy | 4 | 6 | |
+| 4 | [Claude 101](https://anthropic-partners.skilljar.com/claude-101) | Anthropic Academy | 2.5 | 4 | |
 | 5 | [Prompt Engineering Interactive Tutorial](https://github.com/anthropics/prompt-eng-interactive-tutorial) | Anthropic | 3 | 5 | |
 | 6 | [Prompt Engineering & Structured Output with Claude](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (Domain 4) | Claude docs | 8 | 6 | |
-| 7 | [Introduction to Model Context Protocol](https://anthropic.skilljar.com/introduction-to-model-context-protocol) | Anthropic Academy | 3 | 4 | |
+| 7 | [Introduction to Model Context Protocol](https://anthropic-partners.skilljar.com/introduction-to-model-context-protocol) | Anthropic Academy | 3 | 4 | |
 | 8 | [Tool Design & MCP Integration](https://www.anthropic.com/research/writing-tools-for-agents) (Domain 2) | Anthropic, MCP spec, Claude Code docs | 4.5 | 5 | |
-| 9 | [Claude Code in Action](https://anthropic.skilljar.com/claude-code-in-action) | Anthropic Academy | 4 | 5 | |
-| 10 | [Introduction to agent skills](https://anthropic.skilljar.com/introduction-to-agent-skills) | Anthropic Academy | 1.5 | 6 | |
-| 11 | [Introduction to subagents](https://anthropic.skilljar.com/introduction-to-subagents) | Anthropic Academy | 1.5 | 4 | |
+| 9 | [Claude Code in Action](https://anthropic-partners.skilljar.com/claude-code-in-action) | Anthropic Academy | 4 | 5 | |
+| 10 | [Introduction to agent skills](https://anthropic-partners.skilljar.com/introduction-to-agent-skills) | Anthropic Academy | 1.5 | 6 | |
+| 11 | [Introduction to subagents](https://anthropic-partners.skilljar.com/introduction-to-subagents) | Anthropic Academy | 1.5 | 4 | |
 | 12 | [Claude Code Configuration & Workflows](https://code.claude.com/docs/en/memory) (Domain 3) | Claude Code docs | 6 | 6 | |
 | 13 | [Agentic Architecture with the Claude Agent SDK](https://code.claude.com/docs/en/agent-sdk/overview) (Domain 1) | Agent SDK docs and demos | 10 | 11 | |
 | 14 | [Context Management & Reliability](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents) (Domain 5) | Anthropic, Claude docs | 4 | 4 | |
