@@ -24,7 +24,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - Python 3.12 virtual environment, packages in [`../requirements.txt`](../requirements.txt): `anthropic`, `python-dotenv`, `mcp`, `fastembed`, `matplotlib`, `notebook`, `ipykernel`. In VS Code: the Python and Jupyter extensions, then *Select Kernel* → `.venv`.
 - API key: [Claude Console](https://platform.claude.com) → Keys → Create key. The Console now first asks where the code runs; "Somewhere else" gives an API key (on your own machine you can also sign in with the `ant` CLI and skip the key). The key goes in `.env` at the repo root (`ANTHROPIC_API_KEY=...`), which is gitignored; `load_dotenv()` + `Anthropic()` pick it up.
 - Cost of running all eleven notebooks once: about 110 requests on Sonnet 5.5, roughly $1.50.
-- Practice: notebooks 2.1 to 2.5 have exercises (four in 2.1, three in each of the others; the ones in 2.3, 2.4 and 2.5 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
+- Practice: notebooks 2.1 to 2.6 have exercises (four in 2.1, three in each of the others; the ones in 2.3 to 2.6 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
 
 ## Key ideas, lesson by lesson
 
@@ -69,6 +69,8 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - The 2.3 grader marked down a missing docstring that the prompt itself had forbidden: grading criteria and prompt must agree. Exercise 2 of that notebook fixes the criteria.
 - In 2.4, the meals in the version 5 plans add up to 300, 120 and 800 kcal more than the total each plan claims. Version 6 adds up exactly and scored lower: its check only compared the plan's own numbers. Exercise 3 of that notebook does the sums in code.
 - In 2.5, a food that isn't in the table is a normal result ("No entry for ..."), and a negative weight is an error. Exercise 3 of that notebook answers both. Mixing them up makes an agent retry a search that worked, or report "not found" when the lookup broke.
+- In exercise 1 of 2.6, a reply says "All done!" and still carries two tool calls. A loop that reads the words stops there, and the reminders are never written down. `stop_reason` is the signal.
+- A path check with `startswith` lets `recipes-secret/` through when only `recipes/` is allowed (exercise 3 of 2.6). Resolve the path, then compare folders with `is_relative_to`.
 - With `max_tokens=400`, parallel reviews in 2.11 were cut mid-sentence and nothing noticed: check `stop_reason == "max_tokens"`, and state a length the step can meet.
 - BM25 in 2.7 ranked a common word above an error code until stopwords were removed; zero-score results polluted the fused ranking.
 - Web search (`web_search_20260209`) ran its search through code execution and returned no citation blocks in that run; the notebook prints the returned pages instead.
