@@ -24,7 +24,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - Python 3.12 virtual environment, packages in [`../requirements.txt`](../requirements.txt): `anthropic`, `python-dotenv`, `mcp`, `fastembed`, `matplotlib`, `notebook`, `ipykernel`. In VS Code: the Python and Jupyter extensions, then *Select Kernel* → `.venv`.
 - API key: [Claude Console](https://platform.claude.com) → Keys → Create key. The Console now first asks where the code runs; "Somewhere else" gives an API key (on your own machine you can also sign in with the `ant` CLI and skip the key). The key goes in `.env` at the repo root (`ANTHROPIC_API_KEY=...`), which is gitignored; `load_dotenv()` + `Anthropic()` pick it up.
 - Cost of running all eleven notebooks once: about 110 requests on Sonnet 5.5, roughly $1.50.
-- Practice: notebooks 2.1 to 2.6 have exercises (four in 2.1, three in each of the others; the ones in 2.3 to 2.6 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
+- Practice: notebooks 2.1 to 2.7 have exercises (four in 2.1, three in each of the others; the ones in 2.3 to 2.7 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
 
 ## Key ideas, lesson by lesson
 
@@ -73,6 +73,8 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - A path check with `startswith` lets `recipes-secret/` through when only `recipes/` is allowed (exercise 3 of 2.6). Resolve the path, then compare folders with `is_relative_to`.
 - With `max_tokens=400`, parallel reviews in 2.11 were cut mid-sentence and nothing noticed: check `stop_reason == "max_tokens"`, and state a length the step can meet.
 - BM25 in 2.7 ranked a common word above an error code until stopwords were removed; zero-score results polluted the fused ranking.
+- A cut every 150 characters moves "Warning: contains nuts!" from the pasta to the card of the apple cake (exercise 1 of 2.7). Each card looks fine by itself, so nobody notices. Cutting at the headings keeps the warning with its recipe.
+- Adding a vector score (0 to 1) to a BM25 score (0 to 10) means that BM25 always wins (exercise 2 of 2.7). Fuse the places, not the scores.
 - Web search (`web_search_20260209`) ran its search through code execution and returned no citation blocks in that run; the notebook prints the returned pages instead.
 - In mcp 2.x, a plain exception in a tool reaches the model only as a generic error; `ToolError` carries the message.
 - Each `async with` connection to a stdio MCP server starts a fresh server process, so in-memory state doesn't survive between connections.
