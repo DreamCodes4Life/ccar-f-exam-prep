@@ -15,13 +15,13 @@ Keeping what the model sees useful, affordable and reliable. Points are tagged w
 
 ## Caching and cost
 
-- Prompt caching: mark a long, stable prefix (tools, system prompt, documents) with `cache_control`. The first call writes the cache, later calls read it at a fraction of the price. It is a **prefix match** in the order tools → system → messages: any change early in the request invalidates everything after it, so stable content goes first and varying content (a timestamp, the question) after the marker. Verify with `usage.cache_read_input_tokens`. Default lifetime 5 minutes, refreshed on each hit (a 1-hour option costs more to write); at most 4 markers; minimum cacheable length 512 tokens on Sonnet 5.5. (2.8)
+- Prompt caching: mark a long, stable prefix (tools, system prompt, documents) with `cache_control`. The first call writes the cache, later calls read it at a fraction of the price. It is a **prefix match** in the order tools → system → messages: any change early in the request invalidates everything after it, so stable content goes first and varying content (a timestamp, the question) after the marker. Verify with `usage.cache_read_input_tokens`. Default lifetime 5 minutes, refreshed on each hit (a 1-hour option costs more to write); at most 4 markers; minimum cacheable length 512 tokens on Sonnet 5.5. The exam guide (v1.2) lists these details as out of scope: for the exam, know that caching exists and when it helps. (2.8)
 - Caching vs batches: caching fits a repeated prefix while a user waits; Message Batches (half price, results within 24 hours) fit work that can wait. (2.8)
-- Message Batches cost half the normal price, for work that can wait. (Domain 4 topic too; later steps.)
+- Message Batches are a Domain 4 topic (task 4.5): see the [Domain 4 sheet](prompt-engineering-and-structured-output.md).
 
 ## Reliability
 
-- Thinking on current models is adaptive, with `output_config.effort` (`low` … `max`) as the depth and cost knob; `budget_tokens` returns a 400 on current models. (2.8)
+- Thinking on current models is adaptive, with `output_config.effort` (`low` … `max`) as the depth and cost knob; `budget_tokens` returns a 400 on current models. The exam guide doesn't mention effort. (2.8)
 - Citations tie each claim to the exact passage in a source document. (2.8)
 - A high overall accuracy can hide weak segments. Before cutting human review, measure each document type and field, keep sampling, and reduce review only where each segment meets the bar. A confidence score the model reports about itself isn't calibrated. (2.3)
 - When sources disagree, keep both values with their sources and flag the conflict, instead of silently picking one. (2.6)
