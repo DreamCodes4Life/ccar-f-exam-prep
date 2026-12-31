@@ -25,7 +25,16 @@ Writing prompts that work, measuring them, and getting output a program can use.
 - A model checking its own work in the same request shares its blind spots. Calculations and must-hold rules go to code or a tool; judgement calls can go to an independent reviewer call. (2.4)
 - With few test cases, small score differences are noise. In the 2.4 run, being specific helped most; XML tags and an example changed little on short inputs, and a plausible "check your arithmetic" instruction lowered the score. Measure, don't assume. (2.4)
 
+## Message Batches (task 4.5)
+
+- Half the price for input and output, for work that can wait. Results within 24 hours, often sooner, but with no guaranteed latency: never where somebody is waiting. (2.8)
+- One request in a batch gets one answer: nobody runs your tools in the middle, so a tool loop doesn't fit. (2.8)
+- Results can come back in any order. The `custom_id` tells you which is which: send only the failed ones again, after fixing what made them fail (for example, cut a document that was too long). (2.8)
+- Deadlines: promised time minus 24 hours is the longest a request can wait before you send the batch (promise 36 hours, so send every 12). (2.8)
+- Try the prompt on a small sample before you send thousands. (2.8)
+
 ## Scenario patterns
 
 - "Output must always parse": schema (structured outputs or a strict tool), not "please return JSON".
 - "Quality varies and nobody knows if a prompt change helped": build an eval first.
+- "Cut the cost in half": batches if the work can wait; prompt caching if somebody is waiting and the beginning of the prompt repeats.
