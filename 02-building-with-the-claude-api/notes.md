@@ -24,7 +24,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 - Python 3.12 virtual environment, packages in [`../requirements.txt`](../requirements.txt): `anthropic`, `python-dotenv`, `mcp`, `fastembed`, `matplotlib`, `notebook`, `ipykernel`. In VS Code: the Python and Jupyter extensions, then *Select Kernel* → `.venv`.
 - API key: [Claude Console](https://platform.claude.com) → Keys → Create key. The Console now first asks where the code runs; "Somewhere else" gives an API key (on your own machine you can also sign in with the `ant` CLI and skip the key). The key goes in `.env` at the repo root (`ANTHROPIC_API_KEY=...`), which is gitignored; `load_dotenv()` + `Anthropic()` pick it up.
 - Cost of running all eleven notebooks once: about 110 requests on Sonnet 5.5, roughly $1.50.
-- Practice: notebooks 2.1 to 2.9 have exercises (four in 2.1, three in each of the others; the ones in 2.3 to 2.9 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
+- Practice: notebooks 2.1 to 2.10 have exercises (four in 2.1, three in each of the others; the ones in 2.3 to 2.10 make no API calls), each with a task, a *Your turn* cell, a hint, a solution and a *Check* cell that prints ✅ when it works. Write your own code, run it, then run the check.
 
 ## Key ideas, lesson by lesson
 
@@ -46,7 +46,7 @@ Every lesson has a notebook here, run on `claude-sonnet-5-5` with its outputs sa
 
 **2.9** MCP: a host runs one client per server; local servers talk over stdio. Tools are model-controlled, resources app-controlled, prompts user-controlled. The course's document server is in [`mcp_docs_server/`](mcp_docs_server/), built with the current `mcp` package.
 
-**2.10** Claude Code: CLAUDE.md files at four levels (combined, not overridden), permissions checked deny → ask → allow, and MCP servers in local, project (`.mcp.json`, committed) or user scope, with `${VAR}` placeholders for secrets. CLAUDE.md guides; deny rules and hooks enforce.
+**2.10** Claude Code: CLAUDE.md files at four levels (combined, not overridden), permissions checked deny → ask → allow, and MCP servers in local, project (`.mcp.json`, committed) or user scope, with `${VAR}` placeholders for secrets. CLAUDE.md guides; deny rules and hooks enforce: a preference is a note, a prohibition is a deny rule, and something that must run every time is a hook.
 
 **2.11** Workflows put the steps in code (chaining, routing, parallelization, evaluator–optimizer); agents let Claude choose them. Start with the simplest option. Guards, stop conditions and an independent final check live in code. A subagent doesn't inherit the coordinator's conversation, so the hand-off must carry the full context.
 

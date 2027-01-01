@@ -7,13 +7,14 @@ Configuring Claude Code for a project and a team. Points are tagged with the ste
 - Claude Code runs in the terminal: it reads the project, runs commands and edits files, asking for permission along the way. (2.10)
 - `CLAUDE.md` is project memory: how the project works and the rules to follow, loaded at the start of each session. `/init` drafts one from the codebase; `/memory` opens the files. (2.10)
 - Four levels, **combined** from broadest to most specific (not overridden): managed (organisation-wide), user (`~/.claude/CLAUDE.md`), project (`./CLAUDE.md` or `./.claude/CLAUDE.md`, committed) and local (`CLAUDE.local.md`, personal). Files in parent folders load at launch; files in subfolders load when Claude works there. `@path` imports nest up to four levels. `.claude/rules/` files with `paths:` load only for matching files. (2.10)
-- CLAUDE.md is context, not enforcement.
+- CLAUDE.md is context, not enforcement. Three kinds of rules, three places: a **preference** → CLAUDE.md; a **prohibition** → a permission rule (`deny`); an **action that must run every time** → a hook. (2.10, task 3.1)
+- "My colleague's Claude doesn't know the rule": it's in your `~/.claude/CLAUDE.md`, which never travels with git. Move it to the project's file. `/memory` shows which files are loaded. (2.10, task 3.1)
 
 ## Permissions and settings
 
 - Rules are checked **deny → ask → allow**; the first match wins, and a deny in any settings file wins. Examples: `Bash(npm run *)`, `Read(./.env)`, `mcp__docs__*`. (2.10)
 - Settings precedence: managed > command-line (`--settings`) > `.claude/settings.local.json` (personal) > `.claude/settings.json` (team, committed) > `~/.claude/settings.json` (user). List settings such as `permissions.allow` merge across files. (2.10)
-- Permission modes include default (ask), acceptEdits, plan, auto, dontAsk and bypassPermissions. (2.10)
+- Permission modes include default (*Manual*: ask), acceptEdits, plan, auto, dontAsk and bypassPermissions. Since version 2.1.283 a terminal session starts in auto; `deny` and `ask` rules count in every mode. (2.10)
 - A rule that must always hold (never run migrations, never read `.env`): a deny rule or a PreToolUse hook, not stronger wording in CLAUDE.md. (2.10)
 
 ## MCP servers in Claude Code
