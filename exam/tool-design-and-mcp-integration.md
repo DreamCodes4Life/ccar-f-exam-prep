@@ -22,6 +22,10 @@ Writing tools Claude can use well, and connecting them through the Model Context
 - A host runs one client per server. Transports: stdio for a local subprocess, Streamable HTTP for a remote server. (2.9)
 - Choosing the primitive: data that must **always** be in context (a style guide) is a resource the host attaches up front; leaving it as a tool lets the model skip it. Actions the model should decide on are tools; workflows the user starts are prompts. (2.9)
 - In the current Python SDK (`mcp` 2.x), a plain exception in a tool reaches the model only as a generic error; raise `ToolError` with an actionable message (what was wrong, the expected format), distinct from "nothing found". (2.9)
+- A structured error says what kind of problem it is (`errorCategory`: transient, validation, permission, or a business rule), whether trying again can help (`isRetryable`), and what to do next in plain words. The same "Operation failed" for everything stops the agent from choosing. (2.9, task 2.2)
+- When the app connects, it discovers the tools of **all** its servers, and Claude can use them at the same time. So descriptions have to tell them apart. (2.9, task 2.4)
+- A list of what exists (documents, issues, tables) fits a **resource**: Claude sees the catalogue from the start and doesn't spend tool calls on finding out. (2.9, task 2.4)
+- For a standard service (Jira, GitHub), first look for an existing community server; write your own only for what is special to your team. (2.9, task 2.4)
 - Building and running a local server is in scope; hosting MCP servers is out of scope.
 
 ## Scenario patterns
