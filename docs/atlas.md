@@ -16,7 +16,7 @@ My working record while preparing for Anthropic's *Claude Certified Architect �
 | [`CLAUDE.md`](../CLAUDE.md) | How Claude Code should help here: study partner, sources, versions, cost and git rules |
 | [`requirements.txt`](../requirements.txt) | The Python packages the notebooks need |
 
-A lesson goes from the course to a notebook. The notebook's key ideas go to the step's `notes.md`, and what the exam asks about goes to the matching sheet in `exam/`. From lesson 2.1 to 2.8, the notebooks also have exercises: a task, a cell for your answer, a hint, a solution and a check cell. In notebooks 03 to 08 the exercises and their checks make no API calls; in 01 and 02 some of them do.
+A lesson goes from the course to a notebook. The notebook's key ideas go to the step's `notes.md`, and what the exam asks about goes to the matching sheet in `exam/`. From lesson 2.1 to 2.9, the notebooks also have exercises: a task, a cell for your answer, a hint, a solution and a check cell. In notebooks 03 to 09 the exercises and their checks make no API calls; in 01 and 02 some of them do.
 
 ## How to run it
 
@@ -26,6 +26,7 @@ A lesson goes from the course to a notebook. The notebook's key ideas go to the 
 
 ## What changed last
 
+- **2027-01-01** — Lesson 2.9, MCP: three exercises (a bakery with a plug, an error that helps, who decides?) and four points from the exam guide in the Domain 2 sheet.
 - **2026-12-31** — Lesson 2.8, the features of Claude: three exercises (a quote that nobody wrote, a clock in front of the cookbook, four letters answered overnight) and a short part on Message Batches. The notebook and two exam sheets now say what the exam guide really tests: batches yes, prompt caching only that it exists, images no.
 - **2026-12-31** — Lesson 2.7, RAG and agentic search: three exercises.
 - **2026-12-30** — Lessons 2.5 and 2.6, tool use and the tool loop: three exercises each.
